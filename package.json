@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "pnpm tauri dev",
     "build": "pnpm tauri build",
+    "build:codex-display": "pnpm tauri build --config src-tauri/tauri.codex-display.conf.json",
+    "upgrade:codex-display": "powershell -ExecutionPolicy Bypass -File scripts/update-codex-display.ps1",
     "tauri": "tauri",
     "dev:renderer": "vite",
     "build:renderer": "vite build",

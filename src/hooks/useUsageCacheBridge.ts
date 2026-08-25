@@ -34,10 +34,11 @@ export function useUsageCacheBridge() {
         payload.data,
       );
     } else if (payload.kind === "subscription") {
-      queryClient.setQueryData<SubscriptionQuota>(
-        subscriptionKeys.quota(payload.appType),
-        payload.data,
-      );
+      // CLI 订阅查询按 provider/account scope 隔离；托盘事件只知道 appType，
+      // 不能把当前账号结果写进另一个账号的精确缓存。使活跃查询重新读取即可。
+      void queryClient.invalidateQueries({
+        queryKey: subscriptionKeys.forApp(payload.appType),
+      });
     }
   });
 }

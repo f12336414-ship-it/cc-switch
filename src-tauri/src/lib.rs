@@ -501,8 +501,9 @@ pub fn run() {
             #[cfg(target_os = "windows")]
             set_windows_app_user_model_id(app.handle());
 
-            // 注册 Updater 插件（桌面端）；放在 logger 之后，确保失败可诊断。
-            #[cfg(desktop)]
+            // 增强版必须通过“重放补丁 → 回归测试 → 自行构建”升级。禁止注册官方
+            // updater，否则官方整包会覆盖会员期限/重置卡等本地增强功能。
+            #[cfg(all(desktop, not(feature = "codex-display-build")))]
             {
                 if let Err(e) = app
                     .handle()
@@ -512,6 +513,8 @@ pub fn run() {
                     log::warn!("初始化 Updater 插件失败，已跳过：{e}");
                 }
             }
+            #[cfg(all(desktop, feature = "codex-display-build"))]
+            log::info!("Codex 显示增强版：官方应用自更新已禁用");
 
             // 注入 AppHandle 给 usage_events，让无 AppHandle 持有的写日志路径
             // 也能向前端推送 `usage-log-recorded`。

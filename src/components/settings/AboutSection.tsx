@@ -36,6 +36,7 @@ import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import appIcon from "@/assets/icons/app-icon.png";
 import { APP_ICON_MAP } from "@/config/appConfig";
+import { IS_CODEX_DISPLAY_BUILD } from "@/config/distribution";
 import type { AppId } from "@/lib/api/types";
 import { extractErrorMessage } from "@/utils/errorUtils";
 import { isWindows } from "@/lib/platform";
@@ -462,6 +463,13 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
   }, [t, updateInfo?.availableVersion, version]);
 
   const handleCheckUpdate = useCallback(async () => {
+    if (IS_CODEX_DISPLAY_BUILD) {
+      toast.info(t("settings.customBuildUpdateProtected"), {
+        description: t("settings.customBuildUpdateHint"),
+        closeButton: true,
+      });
+      return;
+    }
     if (hasUpdate) {
       if (isPortable) {
         try {
@@ -940,7 +948,12 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
               disabled={isChecking || isDownloading}
               className="h-8 gap-1.5 text-xs"
             >
-              {isDownloading ? (
+              {IS_CODEX_DISPLAY_BUILD ? (
+                <>
+                  <Info className="h-3.5 w-3.5" />
+                  {t("settings.customBuildUpgrade")}
+                </>
+              ) : isDownloading ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   {t("settings.updating")}
