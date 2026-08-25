@@ -20,8 +20,10 @@ CC Switch 的应用更新会安装完整的新版本。会员期限、续费状�
 增强功能保存在长期分支 `codex-display` 中。升级前提交全部修改，然后在仓库根目录运行：
 
 ```powershell
-pnpm upgrade:codex-display -- -Remote origin -Ref main
+pnpm upgrade:codex-display -- -Remote upstream -Ref main
 ```
+
+`origin` 指向个人 fork，`upstream` 指向官方 `farion1231/cc-switch`；脚本默认从 `upstream/main` 获取新版。
 
 脚本会依次：
 

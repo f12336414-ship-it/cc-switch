@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-  [string]$Remote = "origin",
+  [string]$Remote = "upstream",
   [string]$Ref = "main"
 )
 
